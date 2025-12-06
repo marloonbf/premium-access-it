@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hondro Sol™ – Supporto per articolazioni e mobilità</title>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #ffffff;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --text-main: #0f172a;
+      --text-muted: #4b5563;
+      --border-soft: #e5e7eb;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #38bdf8 0, #0f172a 45%, #020617 100%);
+      color: var(--text-main);
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .page {
+      max-width: 900px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 24px;
+      background: rgba(15, 23, 42, 0.75);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(10px);
+    }
+
+    @media (max-width: 780px) {
+      .page {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 22px 22px 18px;
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      color: #1d4ed8;
+      background: #e0f2fe;
+      border-radius: 999px;
+      padding: 4px 10px;
+      margin-bottom: 10px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    ul.benefits {
+      list-style: none;
+      margin-bottom: 16px;
+    }
+
+    ul.benefits li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    ul.benefits li::before {
+      content: "✔";
+      color: #16a34a;
+      font-weight: bold;
+      margin-top: 1px;
+    }
+
+    .disclaimer {
+      font-size: 11px;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+
+    .cta-area {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 12px 25px rgba(37, 99, 235, 0.45);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .btn-secondary:hover {
+      background: #d1d5db;
+      transform: translateY(-1px);
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .trust-tag {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      color: #4b5563;
+    }
+
+    /* Coluna direita */
+    .right {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .prod-img {
+      max-width: 260px;
+      width: 100%;
+      display: block;
+      border-radius: 16px;
+    }
+
+    .badges-img {
+      max-width: 100%;
+      width: 100%;
+      object-fit: contain;
+      opacity: 0.98;
+    }
+
+    /* Cookie banner */
+    .cookie-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #f9fafb;
+      border-top: 1px solid var(--border-soft);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      z-index: 9999;
+    }
+
+    .cookie-banner p {
+      margin: 0;
+      color: #4b5563;
+    }
+
+    .cookie-banner a {
+      color: #2563eb;
+      text-decoration: underline;
+    }
+
+    .cookie-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cookie-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cookie-settings {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .cookie-accept {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    @media (max-width: 640px) {
+      .cookie-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="page">
+    <section class="card">
+      <div class="badge-top">
+        <span class="badge-dot"></span>
+        Pagina informativa ufficiale · Hondro Sol™ IT
+      </div>
+
+      <h1>Supporto mirato per articolazioni e mobilità con Hondro Sol™</h1>
+      <p class="subtitle">
+        Hondro Sol™ è un prodotto topico pensato per sostenere il benessere delle articolazioni,
+        aiutando a dare sollievo alle zone sovraccaricate e a mantenere la mobilità quotidiana.
+      </p>
+
+      <ul class="benefits">
+        <li>Formula con ingredienti come Arnica montana, Boswellia serrata e Cupressus sempervirens.</li>
+        <li>Applicazione locale sulle zone interessate, ad assorbimento rapido.</li>
+        <li>Ideale per adulti 40+ che desiderano sostenere il comfort articolare.</li>
+        <li>Può essere usato come parte di uno stile di vita attivo e bilanciato.</li>
+      </ul>
+
+      <p class="disclaimer">
+        I risultati possono variare da persona a persona. Leggere sempre l’etichetta del prodotto e,
+        in caso di dubbi, consultare il proprio medico o farmacista prima dell’uso.
+      </p>
+
+      <div class="cta-area">
+        <button class="btn btn-primary"
+          onclick="window.location.href='https://5adb6f.asdnecfoqwq.cc/?target=-7EBNQCgQAAAfApAQDh5QABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx&al=99599'">
+          Vai all’offerta ufficiale Hondro Sol™
+        </button>
+
+        <button class="btn btn-secondary"
+          onclick="window.location.href='https://5adb6f.asdnecfoqwq.cc/?target=-7EBNQCgQAAAfApAQDh5QABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx&al=99599'">
+          Visita la pagina ufficiale del fornitore
+        </button>
+
+        <div class="trust-row">
+          <span class="trust-tag">Sito ufficiale del fornitore</span>
+          <span class="trust-tag">Pagamento alla consegna (se previsto)</span>
+          <span class="trust-tag">Informazioni complete su ingredienti e uso</span>
+        </div>
+      </div>
+
+      <p class="disclaimer" style="margin-top: 12px;">
+        Questo contenuto ha scopo puramente informativo e non sostituisce il parere di un
+        professionista sanitario. Il prodotto è un integratore/ cosmetico secondo la classificazione
+        del produttore e non è destinato a diagnosticare, trattare, curare o prevenire alcuna malattia.
+      </p>
+    </section>
+
+    <aside class="right">
+      <!-- Substitua o caminho da imagem abaixo pelo arquivo do frasco Hondro Sol que você subir -->
+      <img src="./product.png" class="prod-img" alt="Flacone Hondro Sol" />
+      <!-- Opcional: segunda imagem com selos de qualidade / bandeiras, etc. -->
+      <!-- <img src="certificazioni.png" class="badges-img" alt="Certificazioni e qualità" /> -->
+    </aside>
+  </main>
+
+  <!-- Cookie Banner com botões indo para a oferta -->
+  <div id="cookie-banner" class="cookie-banner">
+    <p>
+      Utilizziamo i cookie per migliorare la tua esperienza. Per maggiori dettagli, consulta la nostra
+      <a href="#">Informativa sulla privacy</a>.
+    </p>
+
+    <div class="cookie-actions">
+      <button class="cookie-btn cookie-settings"
+        onclick="window.location.href='https://5adb6f.asdnecfoqwq.cc/?target=-7EBNQCgQAAAfApAQDh5QABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx&al=99599'">
+        Impostazioni cookie
+      </button>
+
+      <button class="cookie-btn cookie-accept"
+        onclick="window.location.href='https://5adb6f.asdnecfoqwq.cc/?target=-7EBNQCgQAAAfApAQDh5QABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx&al=99599'">
+        Accetta tutti i cookie
+      </button>
+    </div>
+  </div>
+  <script defer src="https://cdn.gateraads.com/code/8167-cb18eba6-078d-4f4f-b18e-5ccb457a03e6"></script>
+</body>
+</html>
